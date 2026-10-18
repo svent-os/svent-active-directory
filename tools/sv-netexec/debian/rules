@@ -8,6 +8,7 @@ override_dh_auto_build:
 	python3 debian/environment.py build
 
 override_dh_auto_test:
+	python3 -m unittest discover -s tests -v
 
 override_dh_auto_install:
 	python3 debian/environment.py install $(CURDIR)/debian/sv-netexec
