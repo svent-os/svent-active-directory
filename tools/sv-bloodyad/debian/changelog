@@ -1,3 +1,12 @@
+sv-bloodyad (0.1.2) unstable; urgency=medium
+
+  * Repair badldap Windows error message escapes without suppressing warnings.
+  * Verify equivalent syntax trees and compile the repaired source with
+    SyntaxWarning treated as an error.
+  * Preserve the existing BloodyAD release and authentication behavior.
+
+ -- z1rov <fabian@zirov.net>  Mon, 19 Oct 2026 12:00:00 -0700
+
 sv-bloodyad (0.1.1) unstable; urgency=medium
 
   * Pin upstream sources and package dependencies without modifying system runtimes.

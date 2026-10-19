@@ -1,3 +1,4 @@
+import ast
 import hashlib
 import importlib.metadata
 import json
@@ -11,6 +12,7 @@ import tarfile
 import tempfile
 import urllib.request
 import uuid
+import warnings
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -138,6 +140,30 @@ def go_corresponding_source(environment):
         archive.add(destination, arcname="corresponding-source")
 
 
+
+def patch_badldap_source():
+    directories = list(ENVIRONMENT.glob("lib/python*/site-packages/badldap"))
+    if len(directories) != 1:
+        raise RuntimeError("Expected one private badldap installation")
+    path = directories[0] / "wintypes/winerror.py"
+    if path.is_symlink() or not path.resolve().is_relative_to(ENVIRONMENT.resolve()):
+        raise RuntimeError("Unexpected badldap source path")
+    original = path.read_text(encoding="utf-8")
+    updated = re.sub(r"(?<!\\)\\(?=<)", lambda match: "\\" * 2, original)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", SyntaxWarning)
+        before = ast.dump(ast.parse(original))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", SyntaxWarning)
+        after = ast.dump(ast.parse(updated))
+    if before != after:
+        raise RuntimeError("badldap escape repair would change program semantics")
+    if updated != original:
+        path.write_text(updated, encoding="utf-8")
+    run([ENVIRONMENT / "bin/python", "-I", "-W", "error::SyntaxWarning",
+         "-m", "py_compile", path])
+
+
 def build():
     if BUILD.exists():
         shutil.rmtree(BUILD)
@@ -171,6 +197,7 @@ def build():
         if check.returncode == 0:
             pip("install", "--no-deps", "--force-reinstall", META["oscrypto_source"])
         pip("check")
+        patch_badldap_source()
         python_notices()
         with (BUILD / "requirements-installed.txt").open("w") as output:
             subprocess.run([str(ENVIRONMENT / "bin/python"), "-m", "pip", "freeze", "--all"],
