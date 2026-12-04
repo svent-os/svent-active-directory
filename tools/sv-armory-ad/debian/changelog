@@ -1,3 +1,14 @@
+sv-armory-ad (1.5.4) unstable; urgency=medium
+
+  * Move tickettohashcat out of /usr/share/tools into /opt/tickettohashcat.
+    That shared directory is for files uploaded to assessment targets
+    (plus linpeas and lse, which are uploaded to Linux targets); this is a
+    local command, like sv-impacket's own /opt/sv-impacket layout.
+  * Track and remove it separately on purge, outside the shared
+    collection's cross-package accounting.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 10:30:00 -0500
+
 sv-armory-ad (1.5.3) unstable; urgency=medium
 
   * Run tickettohashcat with sv-impacket's vendored interpreter instead of

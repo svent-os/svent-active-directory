@@ -82,4 +82,3 @@ invisi-shell https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e78
 invisi-shell https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/RunWithPathAsAdmin.bat RunWithPathAsAdmin.bat
 invisi-shell https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/RunWithRegistryNonAdmin.bat RunWithRegistryNonAdmin.bat
 invisi-shell https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE LICENSE
-tickettohashcat https://raw.githubusercontent.com/sliverarmory/C2-Tool-Collection/31eeb66e97fe97b36305a72d9b786194425c25e7/BOF/Kerberoast/TicketToHashcat.py TicketToHashcat.py

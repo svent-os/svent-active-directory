@@ -15,6 +15,8 @@ ROOT = pathlib.Path('/usr/share/tools')
 MANIFEST = pathlib.Path('/usr/share/svent/armory/ad.json')
 LEGACY = pathlib.Path('/usr/share/armory/ad')
 STATE = pathlib.Path('/var/lib/svent/armory-ad/managed.json')
+OPT = pathlib.Path('/opt')
+OPT_STATE = pathlib.Path('/var/lib/svent/armory-ad/opt-tools.json')
 
 
 def safe_path(relative):
@@ -150,6 +152,52 @@ def check(entries):
     print('[+] Collection files are present and have valid basic formats.')
 
 
+def opt_path(tool):
+    if OPT.is_symlink():
+        raise RuntimeError('Opt directory cannot be a symbolic link')
+    name = pathlib.PurePosixPath(tool['name'])
+    filename = pathlib.PurePosixPath(tool['filename'])
+    if len(name.parts) != 1 or len(filename.parts) != 1:
+        raise RuntimeError('Invalid opt tool path: ' + tool['name'] + '/' + tool['filename'])
+    return OPT / tool['name'] / tool['filename']
+
+
+def valid_opt_tool(path):
+    return path.is_file() and not path.is_symlink() and path.stat().st_size > 0
+
+
+def configure_opt_tools(opt_tools):
+    if os.geteuid() != 0:
+        raise RuntimeError('Collection installation requires root')
+    records = []
+    for tool in opt_tools:
+        target = opt_path(tool)
+        if not valid_opt_tool(target):
+            print('[+] Downloading ' + tool['name'] + '/' + tool['filename'], flush=True)
+            payload = fetch(tool)
+            if not payload:
+                raise RuntimeError('Empty download: ' + tool['filename'])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target.with_name(target.name + '.new')
+            temporary.write_bytes(payload)
+            temporary.chmod(0o644)
+            os.replace(temporary, target)
+        records.append({'path': str(target), 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+    OPT_STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = OPT_STATE.with_suffix('.new')
+    temporary.write_text(json.dumps(records, indent=2) + '\n')
+    temporary.chmod(0o644)
+    os.replace(temporary, OPT_STATE)
+    print('[+] Opt tools are present and have valid basic formats.')
+
+
+def check_opt_tools(opt_tools):
+    failed = [tool['filename'] for tool in opt_tools if not valid_opt_tool(opt_path(tool))]
+    if failed:
+        raise RuntimeError('Missing or invalid opt tool files: ' + ', '.join(failed))
+    print('[+] Opt tools are present and have valid basic formats.')
+
+
 def main():
     parser = argparse.ArgumentParser(description='Manage the Svent Windows and Linux assessment collection.')
     parser.add_argument('--configure', action='store_true')
@@ -157,19 +205,25 @@ def main():
     parser.add_argument('--path', action='store_true')
     parser.add_argument('--list', action='store_true')
     args = parser.parse_args()
-    entries = json.loads(MANIFEST.read_text())['resources']
+    manifest = json.loads(MANIFEST.read_text())
+    entries = manifest['resources']
+    opt_tools = manifest.get('opt_tools', [])
     if args.configure:
         if os.geteuid() == 0:
             migrate()
         configure(entries)
+        configure_opt_tools(opt_tools)
     elif args.check:
         check(entries)
+        check_opt_tools(opt_tools)
     elif args.path:
         print(ROOT)
     else:
         for entry in entries:
             for relative, metadata in expected_files(entry):
                 print(str(safe_path(relative)))
+        for tool in opt_tools:
+            print(str(opt_path(tool)))
 
 
 if __name__ == '__main__':

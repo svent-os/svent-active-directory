@@ -34,6 +34,27 @@ if state.is_file() and not state.is_symlink() and not root.is_symlink() and not 
             directory.rmdir()
         except OSError:
             pass
+opt_root = pathlib.Path('/opt')
+opt_state = pathlib.Path('/var/lib/svent/armory-ad/opt-tools.json')
+if opt_state.is_file() and not opt_state.is_symlink():
+    opt_parents = set()
+    for entry in json.loads(opt_state.read_text()):
+        path = pathlib.Path(entry['path'])
+        if not path.is_absolute() or not path.resolve().is_relative_to(opt_root.resolve()):
+            raise RuntimeError('Invalid managed opt tool path')
+        if path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == entry['sha256']:
+            path.unlink()
+        opt_parents.add(path.parent)
+    for directory in sorted(opt_parents, key=lambda value: len(value.parts), reverse=True):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+    opt_state.unlink()
+    try:
+        opt_state.parent.rmdir()
+    except OSError:
+        pass
 SVENT_ARMORY_CLEANUP
         ;;
 esac

@@ -808,13 +808,14 @@
       "redistribution": "download-at-install",
       "license_url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
       "license": "MIT"
-    },
+    }
+  ],
+  "opt_tools": [
     {
-      "category": "tickettohashcat",
+      "name": "tickettohashcat",
       "url": "https://raw.githubusercontent.com/sliverarmory/C2-Tool-Collection/31eeb66e97fe97b36305a72d9b786194425c25e7/BOF/Kerberoast/TicketToHashcat.py",
       "filename": "TicketToHashcat.py",
       "version": "31eeb66e97fe97b36305a72d9b786194425c25e7",
-      "type": "file",
       "redistribution": "download-at-install",
       "license_url": "https://github.com/sliverarmory/C2-Tool-Collection"
     }

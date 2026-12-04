@@ -87,25 +87,49 @@ class ArmoryTests(unittest.TestCase):
             self.assertNotIn('/main/', entry['url'])
             self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
 
-    def test_tickettohashcat_is_pinned_and_installed_as_a_command(self):
+    def test_tickettohashcat_is_pinned_and_installed_outside_the_shared_collection(self):
         manifest = json.loads((HERE / 'armory-manifest.json').read_text())
-        resources = [entry for entry in manifest['resources'] if entry['category'] == 'tickettohashcat']
-        self.assertEqual({entry['filename'] for entry in resources}, {'TicketToHashcat.py'})
-        for entry in resources:
-            self.assertTrue(entry['url'].startswith('https://raw.githubusercontent.com/'))
-            self.assertNotIn('/master/', entry['url'])
-            self.assertNotIn('/main/', entry['url'])
-            self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
+        self.assertTrue(all(entry['category'] != 'tickettohashcat' for entry in manifest['resources']))
+        tools = manifest['opt_tools']
+        self.assertEqual({tool['filename'] for tool in tools}, {'TicketToHashcat.py'})
+        for tool in tools:
+            self.assertTrue(tool['url'].startswith('https://raw.githubusercontent.com/'))
+            self.assertNotIn('/master/', tool['url'])
+            self.assertNotIn('/main/', tool['url'])
+            self.assertRegex(tool['version'], r'^[0-9a-f]{40}$')
         wrapper = (HERE / 'files/tickettohashcat').read_text()
-        self.assertIn('/usr/share/tools/tickettohashcat/TicketToHashcat.py', wrapper)
+        self.assertIn('/opt/tickettohashcat/TicketToHashcat.py', wrapper)
         self.assertIn('/opt/sv-impacket/bin/python3', wrapper)
         self.assertNotIn('/usr/bin/python3', wrapper)
+        self.assertNotIn('/usr/share/tools', wrapper)
+        armory_list = (HERE / 'armory-ad.list').read_text()
+        self.assertNotIn('tickettohashcat', armory_list)
         catalog = json.loads((HERE / 'catalog.d/armory-ad.json').read_text())
         self.assertIn('tickettohashcat', catalog['executables'])
         control = (HERE / 'debian/control').read_text()
         self.assertIn('sv-impacket', control)
         self.assertNotIn('python3-impacket', control)
         self.assertNotIn('python3-pyasn1', control)
+
+    def test_opt_tool_is_downloaded_outside_the_shared_tools_collection(self):
+        data = b'print("hashcat me")\n'
+        tool = {'name': 'tickettohashcat', 'filename': 'TicketToHashcat.py',
+                'url': 'https://example.test/TicketToHashcat.py'}
+        opt = self.folder / 'opt'
+        with patch.object(manager, 'OPT', opt), \
+             patch.object(manager, 'OPT_STATE', self.folder / 'state/opt-tools.json'), \
+             patch.object(manager.os, 'geteuid', return_value=0, create=True), \
+             patch.object(manager, 'fetch', return_value=data) as fetch:
+            manager.configure_opt_tools([tool])
+            target = opt / 'tickettohashcat/TicketToHashcat.py'
+            self.assertEqual(target.read_bytes(), data)
+            manager.check_opt_tools([tool])
+            manager.configure_opt_tools([tool])
+        fetch.assert_called_once()
+
+    def test_opt_tool_path_cannot_escape_opt(self):
+        with self.assertRaises(RuntimeError):
+            manager.opt_path({'name': '../etc', 'filename': 'TicketToHashcat.py'})
 
     def test_linux_resources_have_pinned_origins_and_license_files(self):
         manifest = json.loads((HERE / 'armory-manifest.json').read_text())
