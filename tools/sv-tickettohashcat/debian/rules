@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_test:
+	python3 -c "import ast, pathlib; ast.parse(pathlib.Path('files/tickettohashcat-manager.py').read_text())"
+	python3 -m unittest discover -s tests -v
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/sv-tickettohashcat/usr/bin/tickettohashcat

@@ -1,0 +1,4 @@
+files/tickettohashcat usr/bin
+files/tickettohashcat-manager.py usr/libexec/svent
+tickettohashcat.json usr/share/svent/armory
+catalog.d/tickettohashcat.json usr/share/svent/catalog.d

@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    remove|purge)
+        /usr/bin/python3 -I - <<'SVENT_TICKETTOHASHCAT_CLEANUP'
+import hashlib
+import json
+import pathlib
+root = pathlib.Path('/opt/sv-tickettohashcat')
+state = pathlib.Path('/var/lib/svent/sv-tickettohashcat/managed.json')
+if state.is_file() and not state.is_symlink() and not root.is_symlink():
+    for entry in json.loads(state.read_text()):
+        path = pathlib.Path(entry['path'])
+        if not path.is_absolute() or not path.resolve().is_relative_to(root.resolve()):
+            raise RuntimeError('Invalid managed tool path')
+        if path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == entry['sha256']:
+            path.unlink()
+    state.unlink()
+    for directory in (state.parent, root):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+SVENT_TICKETTOHASHCAT_CLEANUP
+        ;;
+esac
+#DEBHELPER#

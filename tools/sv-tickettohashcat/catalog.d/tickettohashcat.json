@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "tickettohashcat",
+  "group": "active-directory",
+  "description": "Converts captured Kerberos tickets into hashcat-crackable hashes, using sv-impacket's vendored interpreter.",
+  "packaging": "svent",
+  "package": "sv-tickettohashcat",
+  "executables": [
+    "tickettohashcat"
+  ],
+  "official_source": "https://github.com/sliverarmory/C2-Tool-Collection",
+  "version_policy": "svent-packaged",
+  "functional_test": [
+    "tickettohashcat"
+  ],
+  "functional_test_any_exit": true,
+  "isolation": {
+    "kind": "downloaded-assessment-files",
+    "prefix": "/opt/sv-tickettohashcat"
+  }
+}

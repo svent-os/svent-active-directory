@@ -1,3 +1,10 @@
+sv-armory-ad (1.5.5) unstable; urgency=medium
+
+  * Remove tickettohashcat entirely; it now ships as its own package,
+    sv-tickettohashcat, instead of living inside this collection.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 11:00:00 -0500
+
 sv-armory-ad (1.5.4) unstable; urgency=medium
 
   * Move tickettohashcat out of /usr/share/tools into /opt/tickettohashcat.

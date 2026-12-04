@@ -6,8 +6,7 @@
   "packaging": "svent",
   "package": "sv-armory-ad",
   "executables": [
-    "armory-ad",
-    "tickettohashcat"
+    "armory-ad"
   ],
   "official_source": "https://github.com/Flangvik/SharpCollection",
   "version_policy": "svent-packaged",

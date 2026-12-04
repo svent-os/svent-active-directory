@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "package": "sv-tickettohashcat",
+  "redistribution": "download-at-install",
+  "resources": [
+    {
+      "category": "tickettohashcat",
+      "url": "https://raw.githubusercontent.com/sliverarmory/C2-Tool-Collection/31eeb66e97fe97b36305a72d9b786194425c25e7/BOF/Kerberoast/TicketToHashcat.py",
+      "filename": "TicketToHashcat.py",
+      "version": "31eeb66e97fe97b36305a72d9b786194425c25e7",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://github.com/sliverarmory/C2-Tool-Collection"
+    }
+  ]
+}

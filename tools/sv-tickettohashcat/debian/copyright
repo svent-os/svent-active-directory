@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sv-tickettohashcat
+Source: https://github.com/sliverarmory/C2-Tool-Collection
+
+Files: *
+Copyright: 2026 z1rov <fabian@zirov.net>
+License: GPL-3.0-or-later
+ On Debian systems the full license text is in
+ /usr/share/common-licenses/GPL-3.
+Comment: TicketToHashcat.py is not included in this package. It is
+ downloaded over HTTPS at configuration time, pinned to an upstream
+ commit recorded in tickettohashcat.json, and its original license terms
+ apply independently (see the license_url field there).

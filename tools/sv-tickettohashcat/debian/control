@@ -1,0 +1,16 @@
+Source: sv-tickettohashcat
+Section: net
+Priority: optional
+Maintainer: z1rov <fabian@zirov.net>
+Build-Depends: debhelper-compat (= 13), python3 (>= 3.13~)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: sv-tickettohashcat
+Architecture: all
+Depends: svent-core (>= 0.4.4), sv-impacket, ca-certificates, ${misc:Depends}
+Description: Svent active-directory tool: tickettohashcat
+ Downloads TicketToHashcat.py over HTTPS, pinned to an upstream commit,
+ during configuration, and runs it with sv-impacket's vendored
+ interpreter so it never touches system Python packages. Converts
+ captured Kerberos tickets into hashcat-crackable hashes.
