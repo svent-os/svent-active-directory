@@ -8,11 +8,12 @@ Rules-Requires-Root: no
 
 Package: sv-armory-ad
 Architecture: all
-Depends: svent-core (>= 0.4.4), python3, ca-certificates, python3-impacket, python3-pyasn1, ${misc:Depends}
+Depends: svent-core (>= 0.4.4), python3, ca-certificates, sv-impacket, ${misc:Depends}
 Description: Svent Windows and Linux assessment collection
  Downloads upstream Windows utilities over HTTPS, LinPEAS and Linux Smart
  Enumeration with their original license files during configuration.
  Includes only the selected Sysinternals utilities and a source-built
  SpoolSample executable with its BSD license. Also installs a
  tickettohashcat command that converts captured Kerberos tickets into
- hashcat-crackable hashes.
+ hashcat-crackable hashes, using sv-impacket's vendored interpreter so it
+ never touches system Python packages.

@@ -1,3 +1,12 @@
+sv-armory-ad (1.5.3) unstable; urgency=medium
+
+  * Run tickettohashcat with sv-impacket's vendored interpreter instead of
+    depending on python3-impacket, which conflicts with sv-impacket's own
+    /usr/bin/impacket-* commands.
+  * Depend on sv-impacket instead.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 10:25:00 -0500
+
 sv-armory-ad (1.5.2) unstable; urgency=medium
 
   * Add a tickettohashcat command that converts captured Kerberos tickets

@@ -98,8 +98,14 @@ class ArmoryTests(unittest.TestCase):
             self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
         wrapper = (HERE / 'files/tickettohashcat').read_text()
         self.assertIn('/usr/share/tools/tickettohashcat/TicketToHashcat.py', wrapper)
+        self.assertIn('/opt/sv-impacket/bin/python3', wrapper)
+        self.assertNotIn('/usr/bin/python3', wrapper)
         catalog = json.loads((HERE / 'catalog.d/armory-ad.json').read_text())
         self.assertIn('tickettohashcat', catalog['executables'])
+        control = (HERE / 'debian/control').read_text()
+        self.assertIn('sv-impacket', control)
+        self.assertNotIn('python3-impacket', control)
+        self.assertNotIn('python3-pyasn1', control)
 
     def test_linux_resources_have_pinned_origins_and_license_files(self):
         manifest = json.loads((HERE / 'armory-manifest.json').read_text())
