@@ -71,6 +71,22 @@ class ArmoryTests(unittest.TestCase):
         self.assertEqual(previous.read_bytes(), b'previous version')
         self.assertFalse(manager.STATE.exists())
 
+    def test_sharpwsus_and_invisi_shell_are_pinned(self):
+        manifest = json.loads((HERE / 'armory-manifest.json').read_text())
+        resources = {entry['category']: [] for entry in manifest['resources']}
+        for entry in manifest['resources']:
+            resources[entry['category']].append(entry)
+        sharpwsus = resources['sharpwsus']
+        self.assertEqual({entry['filename'] for entry in sharpwsus}, {'SharpWSUS.exe'})
+        invisi = resources['invisi-shell']
+        self.assertEqual({entry['filename'] for entry in invisi},
+                          {'InvisiShellProfiler.dll', 'RunWithPathAsAdmin.bat', 'RunWithRegistryNonAdmin.bat', 'LICENSE'})
+        for entry in sharpwsus + invisi:
+            self.assertTrue(entry['url'].startswith('https://raw.githubusercontent.com/'))
+            self.assertNotIn('/master/', entry['url'])
+            self.assertNotIn('/main/', entry['url'])
+            self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
+
     def test_linux_resources_have_pinned_origins_and_license_files(self):
         manifest = json.loads((HERE / 'armory-manifest.json').read_text())
         for category, name in [('linpeas', 'linpeas.sh'), ('lse', 'lse.sh')]:

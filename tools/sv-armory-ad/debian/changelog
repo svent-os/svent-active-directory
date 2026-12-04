@@ -1,3 +1,11 @@
+sv-armory-ad (1.5.1) unstable; urgency=medium
+
+  * Add SharpWSUS, pinned to a SharpCollection commit.
+  * Add Invisi-Shell (profiler DLL, both launcher batch files and its
+    license), pinned to an upstream commit.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 09:55:00 -0500
+
 sv-armory-ad (1.5.0) unstable; urgency=medium
 
   * Install the collection in /usr/share/tools/<tool>/ instead of

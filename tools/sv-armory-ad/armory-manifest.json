@@ -759,6 +759,55 @@
       "type": "file",
       "redistribution": "download-at-install",
       "license_url": "https://raw.githubusercontent.com/diego-treitos/linux-smart-enumeration/b83a26f91641f85705c802f44aacb2ec42002157/LICENSE"
+    },
+    {
+      "category": "sharpwsus",
+      "url": "https://raw.githubusercontent.com/Flangvik/SharpCollection/aaf1f63f2392f0201903d603b9268ea04eaf5032/NetFramework_4.7_x64/SharpWSUS.exe",
+      "filename": "SharpWSUS.exe",
+      "version": "aaf1f63f2392f0201903d603b9268ea04eaf5032",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://raw.githubusercontent.com/Flangvik/SharpCollection/aaf1f63f2392f0201903d603b9268ea04eaf5032/NetFramework_4.7_x64/SharpWSUS.exe"
+    },
+    {
+      "category": "invisi-shell",
+      "url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/build/x64/Release/InvisiShellProfiler.dll",
+      "filename": "InvisiShellProfiler.dll",
+      "version": "5eb4938a04e7883a9af5ef03959d6eb013da96cf",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "category": "invisi-shell",
+      "url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/RunWithPathAsAdmin.bat",
+      "filename": "RunWithPathAsAdmin.bat",
+      "version": "5eb4938a04e7883a9af5ef03959d6eb013da96cf",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "category": "invisi-shell",
+      "url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/RunWithRegistryNonAdmin.bat",
+      "filename": "RunWithRegistryNonAdmin.bat",
+      "version": "5eb4938a04e7883a9af5ef03959d6eb013da96cf",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "category": "invisi-shell",
+      "url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
+      "filename": "LICENSE",
+      "version": "5eb4938a04e7883a9af5ef03959d6eb013da96cf",
+      "type": "file",
+      "redistribution": "download-at-install",
+      "license_url": "https://raw.githubusercontent.com/OmerYa/Invisi-Shell/5eb4938a04e7883a9af5ef03959d6eb013da96cf/LICENSE",
+      "license": "MIT"
     }
   ]
 }
