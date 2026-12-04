@@ -1,3 +1,12 @@
+sv-tickettohashcat (0.1.1) unstable; urgency=medium
+
+  * Handle -h/--help and a missing or extra argument in the wrapper
+    before exec'ing TicketToHashcat.py, instead of letting a raw Python
+    traceback reach the user. The upstream script only checks argument
+    count, not content.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 12:00:00 -0500
+
 sv-tickettohashcat (0.1.0) unstable; urgency=medium
 
   * Initial release. Downloads TicketToHashcat.py, pinned to an upstream

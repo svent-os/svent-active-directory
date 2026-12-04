@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import unittest
 from unittest.mock import patch
 import uuid
@@ -92,6 +93,23 @@ class TicketToHashcatTests(unittest.TestCase):
         catalog = json.loads((HERE / 'catalog.d/tickettohashcat.json').read_text())
         self.assertEqual(catalog['executables'], ['tickettohashcat'])
         self.assertEqual(catalog['isolation']['prefix'], '/opt/sv-tickettohashcat')
+
+    def test_wrapper_handles_help_and_bad_arguments_without_a_traceback(self):
+        wrapper = str(HERE / 'files/tickettohashcat')
+        no_args = subprocess.run(['sh', wrapper], capture_output=True, text=True)
+        self.assertEqual(no_args.returncode, 1)
+        self.assertIn('Usage:', no_args.stdout)
+        for flag in ('-h', '--help'):
+            result = subprocess.run(['sh', wrapper, flag], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0)
+            self.assertIn('Usage:', result.stdout)
+        missing = subprocess.run(['sh', wrapper, '/nonexistent/ticket.enc'], capture_output=True, text=True)
+        self.assertEqual(missing.returncode, 1)
+        self.assertIn('ticket file not found', missing.stderr)
+        self.assertNotIn('Traceback', missing.stdout + missing.stderr)
+        too_many = subprocess.run(['sh', wrapper, 'a', 'b'], capture_output=True, text=True)
+        self.assertEqual(too_many.returncode, 1)
+        self.assertNotIn('Traceback', too_many.stdout + too_many.stderr)
 
 
 if __name__ == '__main__':
