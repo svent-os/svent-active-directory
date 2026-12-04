@@ -46,6 +46,7 @@ def build():
 def install():
     destination = ROOT / 'debian/sv-armory-ad'
     paths = {'files/armory-ad': 'usr/bin/armory-ad',
+             'files/tickettohashcat': 'usr/bin/tickettohashcat',
              'files/manager.py': 'usr/libexec/svent/armory-ad.py',
              '.build/SpoolSample.exe': 'usr/share/tools/spoolsample/SpoolSample.exe',
              '.build/armory-manifest.json': 'usr/share/svent/armory/ad.json'}
@@ -53,7 +54,7 @@ def install():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / source, target)
-        target.chmod(0o755 if relative == 'usr/bin/armory-ad' else 0o644)
+        target.chmod(0o755 if relative.startswith('usr/bin/') else 0o644)
     shutil.copytree(ROOT / 'catalog.d', destination / 'usr/share/svent/catalog.d', dirs_exist_ok=True)
 
 

@@ -87,6 +87,20 @@ class ArmoryTests(unittest.TestCase):
             self.assertNotIn('/main/', entry['url'])
             self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
 
+    def test_tickettohashcat_is_pinned_and_installed_as_a_command(self):
+        manifest = json.loads((HERE / 'armory-manifest.json').read_text())
+        resources = [entry for entry in manifest['resources'] if entry['category'] == 'tickettohashcat']
+        self.assertEqual({entry['filename'] for entry in resources}, {'TicketToHashcat.py'})
+        for entry in resources:
+            self.assertTrue(entry['url'].startswith('https://raw.githubusercontent.com/'))
+            self.assertNotIn('/master/', entry['url'])
+            self.assertNotIn('/main/', entry['url'])
+            self.assertRegex(entry['version'], r'^[0-9a-f]{40}$')
+        wrapper = (HERE / 'files/tickettohashcat').read_text()
+        self.assertIn('/usr/share/tools/tickettohashcat/TicketToHashcat.py', wrapper)
+        catalog = json.loads((HERE / 'catalog.d/armory-ad.json').read_text())
+        self.assertIn('tickettohashcat', catalog['executables'])
+
     def test_linux_resources_have_pinned_origins_and_license_files(self):
         manifest = json.loads((HERE / 'armory-manifest.json').read_text())
         for category, name in [('linpeas', 'linpeas.sh'), ('lse', 'lse.sh')]:
