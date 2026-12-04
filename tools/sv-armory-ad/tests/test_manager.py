@@ -29,6 +29,10 @@ class ArmoryTests(unittest.TestCase):
         self.state_patch = patch.object(manager, 'STATE', self.folder / 'state/managed.json')
         self.state_patch.start()
         self.addCleanup(self.state_patch.stop)
+        self.legacy = self.folder / 'armory/ad'
+        self.legacy_patch = patch.object(manager, 'LEGACY', self.legacy)
+        self.legacy_patch.start()
+        self.addCleanup(self.legacy_patch.stop)
 
     def entry(self, category, filename, data):
         return {'category': category, 'filename': filename, 'type': 'file',
@@ -117,6 +121,55 @@ class ArmoryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Windows binary format'):
                 manager.configure([entry])
         self.assertFalse((self.collection / 'test/tool.exe').exists())
+
+    def test_old_collection_is_migrated_and_linked(self):
+        (self.legacy / 'rubeus').mkdir(parents=True)
+        (self.legacy / 'rubeus/Rubeus.exe').write_bytes(b'MZold')
+        (self.legacy / 'linpeas').mkdir()
+        (self.legacy / 'linpeas/linpeas.sh').write_bytes(b'script')
+        (self.legacy / 'personal.txt').write_bytes(b'mine')
+        manager.migrate()
+        self.assertEqual((self.collection / 'rubeus/Rubeus.exe').read_bytes(), b'MZold')
+        self.assertEqual((self.collection / 'linpeas/linpeas.sh').read_bytes(), b'script')
+        self.assertEqual((self.collection / 'personal.txt').read_bytes(), b'mine')
+        self.assertTrue(self.legacy.is_symlink())
+        self.assertEqual(self.legacy.resolve(), self.collection.resolve())
+        manager.migrate()
+        self.assertEqual((self.collection / 'rubeus/Rubeus.exe').read_bytes(), b'MZold')
+
+    def test_migration_never_overwrites_existing_files(self):
+        (self.legacy / 'rubeus').mkdir(parents=True)
+        (self.legacy / 'rubeus/Rubeus.exe').write_bytes(b'MZold')
+        (self.collection / 'rubeus').mkdir()
+        (self.collection / 'rubeus/Rubeus.exe').write_bytes(b'MZnew')
+        manager.migrate()
+        self.assertEqual((self.collection / 'rubeus/Rubeus.exe').read_bytes(), b'MZnew')
+        self.assertTrue((self.legacy / 'rubeus/Rubeus.exe').exists())
+        self.assertFalse(self.legacy.is_symlink())
+
+    def test_other_collections_in_the_shared_directory_are_untouched(self):
+        (self.collection / 'chisel').mkdir()
+        (self.collection / 'chisel/chisel.exe').write_bytes(b'MZnetwork')
+        entry = self.entry('rubeus', 'Rubeus.exe', b'MZrubeus')
+        with patch.object(manager.os, 'geteuid', return_value=0, create=True), patch.object(manager, 'fetch', return_value=b'MZrubeus'):
+            manager.configure([entry])
+        self.assertEqual((self.collection / 'chisel/chisel.exe').read_bytes(), b'MZnetwork')
+        self.assertEqual((self.collection / 'rubeus/Rubeus.exe').read_bytes(), b'MZrubeus')
+        state = json.loads(manager.STATE.read_text())
+        self.assertEqual([item['path'] for item in state], ['rubeus/Rubeus.exe'])
+
+    def test_missing_old_collection_is_ignored(self):
+        manager.migrate()
+        self.assertFalse(self.legacy.exists())
+
+    def test_install_paths_use_the_new_collection(self):
+        text = (HERE / 'debian/armory.py').read_text()
+        self.assertIn('usr/share/tools/spoolsample/SpoolSample.exe', text)
+        self.assertIn('usr/share/svent/armory/ad.json', text)
+        self.assertNotIn('usr/share/armory', text)
+        source = (HERE / 'files/manager.py').read_text()
+        self.assertIn("ROOT = pathlib.Path('/usr/share/tools')", source)
+        self.assertIn("MANIFEST = pathlib.Path('/usr/share/svent/armory/ad.json')", source)
 
     def test_collection_paths_cannot_escape(self):
         for relative in ['../outside', '/outside', 'lse/../../outside', 'lse\\outside']:

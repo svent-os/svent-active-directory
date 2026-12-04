@@ -11,8 +11,9 @@ import urllib.request
 import zipfile
 
 
-ROOT = pathlib.Path('/usr/share/armory/ad')
-MANIFEST = pathlib.Path('/usr/share/armory/ad-manifest.json')
+ROOT = pathlib.Path('/usr/share/tools')
+MANIFEST = pathlib.Path('/usr/share/svent/armory/ad.json')
+LEGACY = pathlib.Path('/usr/share/armory/ad')
 STATE = pathlib.Path('/var/lib/svent/armory-ad/managed.json')
 
 
@@ -42,6 +43,33 @@ def valid(path, expected):
     if not prefix:
         return False
     return path.suffix.lower() not in ('.exe', '.dll', '.sys') or prefix == b'MZ'
+
+
+def migrate():
+    if LEGACY.is_symlink() or not LEGACY.is_dir() or LEGACY.parent.is_symlink():
+        return
+    if ROOT.is_symlink() or ROOT.parent.is_symlink():
+        raise RuntimeError('Collection directories cannot be symbolic links')
+    ROOT.mkdir(parents=True, exist_ok=True)
+    for source in sorted(LEGACY.rglob('*')):
+        if source.is_symlink() or not source.is_file():
+            continue
+        target = ROOT.joinpath(*source.relative_to(LEGACY).parts)
+        if target.exists() or target.is_symlink():
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(source), str(target))
+    for directory in sorted(LEGACY.rglob('*'), key=lambda value: len(value.parts), reverse=True):
+        if directory.is_dir() and not directory.is_symlink():
+            try:
+                directory.rmdir()
+            except OSError:
+                pass
+    try:
+        LEGACY.rmdir()
+    except OSError:
+        return
+    LEGACY.symlink_to(ROOT)
 
 
 def fetch(entry):
@@ -131,6 +159,8 @@ def main():
     args = parser.parse_args()
     entries = json.loads(MANIFEST.read_text())['resources']
     if args.configure:
+        if os.geteuid() == 0:
+            migrate()
         configure(entries)
     elif args.check:
         check(entries)

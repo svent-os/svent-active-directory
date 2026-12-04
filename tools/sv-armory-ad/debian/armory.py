@@ -47,8 +47,8 @@ def install():
     destination = ROOT / 'debian/sv-armory-ad'
     paths = {'files/armory-ad': 'usr/bin/armory-ad',
              'files/manager.py': 'usr/libexec/svent/armory-ad.py',
-             '.build/SpoolSample.exe': 'usr/share/armory/ad/spoolsample/SpoolSample.exe',
-             '.build/armory-manifest.json': 'usr/share/armory/ad-manifest.json'}
+             '.build/SpoolSample.exe': 'usr/share/tools/spoolsample/SpoolSample.exe',
+             '.build/armory-manifest.json': 'usr/share/svent/armory/ad.json'}
     for source, relative in paths.items():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)

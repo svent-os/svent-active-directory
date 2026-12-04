@@ -1,3 +1,17 @@
+sv-armory-ad (1.5.0) unstable; urgency=medium
+
+  * Install the collection in /usr/share/tools/<tool>/ instead of
+    /usr/share/armory/ad/<tool>/. The directory is shared with other Svent
+    collections and this package only manages its own files.
+  * Move the manifest to /usr/share/svent/armory/ad.json.
+  * Move files from the old location during configuration without
+    overwriting anything and keep a compatibility link at
+    /usr/share/armory/ad.
+  * Remove only its own unmodified files and the compatibility link when the
+    package is removed.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 09:45:00 -0500
+
 sv-armory-ad (1.4.1) unstable; urgency=medium
 
   * Accept upstream downloads without pinned sizes or checksums.

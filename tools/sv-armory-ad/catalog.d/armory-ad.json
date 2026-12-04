@@ -17,6 +17,6 @@
   "functional_test_any_exit": true,
   "isolation": {
     "kind": "downloaded-assessment-files",
-    "prefix": "/usr/share/armory/ad"
+    "prefix": "/usr/share/tools"
   }
 }
