@@ -1,0 +1,5 @@
+sv-sccmhunter (0.1.0) unstable; urgency=medium
+
+  * Package sccmhunter (vendored from git).
+
+ -- z1rov <fabian@zirov.net>  Sun, 06 Dec 2026 13:13:48 -0500

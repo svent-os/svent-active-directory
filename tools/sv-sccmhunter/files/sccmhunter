@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/sv-sccmhunter/.venv/bin/python /opt/sv-sccmhunter/sccmhunter.py "$@"

@@ -1,0 +1,1 @@
+{"schema":1,"name":"sccmhunter","group":"active-directory","description":"SCCM/ConfigMgr reconnaissance and exploitation toolkit","packaging":"svent","package":"sv-sccmhunter","executables":["sccmhunter"],"official_source":"https://github.com/garrettfoster13/sccmhunter","version_policy":"svent-packaged","functional_test":["sccmhunter","--help"],"functional_test_any_exit":true}
