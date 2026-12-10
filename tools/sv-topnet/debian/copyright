@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sv-topnet
+Source: https://github.com/z1rov/topnet
+
+Files: *
+Copyright: 2026 z1rov <fabian@zirov.net>
+License: proprietary
+ All rights reserved. No license file is published in the upstream
+ repository; packaged here by the tool's own author/owner.
+
+Files: vendor/golang.org/x/image/*
+       vendor/golang.org/x/text/*
+Copyright: The Go Authors
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the conditions in the
+ upstream LICENSE files bundled under each vendor/ path are met.

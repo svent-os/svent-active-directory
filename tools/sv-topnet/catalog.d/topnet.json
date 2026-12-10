@@ -1,0 +1,1 @@
+{"schema":1,"name":"topnet","group":"active-directory","description":"Network scanner that builds an Obsidian-ready network diagram and notes","packaging":"svent","package":"sv-topnet","executables":["topnet"],"official_source":"https://github.com/z1rov/topnet","version_policy":"svent-packaged","functional_test":["topnet","version"],"functional_test_any_exit":true}

@@ -1,0 +1,2 @@
+bin/topnet usr/bin/
+catalog.d/topnet.json usr/share/svent/catalog.d/

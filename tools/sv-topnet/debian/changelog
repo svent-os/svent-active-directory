@@ -1,0 +1,5 @@
+sv-topnet (0.1.0) unstable; urgency=medium
+
+  * Package topnet (built from pinned commit f5d4502925d3e9c67524d05d11ed46acde5bc909).
+
+ -- z1rov <fabian@zirov.net>  Thu, 10 Dec 2026 15:59:00 -0500

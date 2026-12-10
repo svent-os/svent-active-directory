@@ -1,0 +1,12 @@
+Source: sv-topnet
+Section: net
+Priority: optional
+Maintainer: z1rov <fabian@zirov.net>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.22~), ca-certificates, git
+Standards-Version: 4.7.0
+
+Package: sv-topnet
+Architecture: amd64
+Depends: svent-core, ${shlibs:Depends}, ${misc:Depends}
+Description: Svent active-directory tool: topnet
+ Network scanner that builds an Obsidian-ready network diagram and notes.

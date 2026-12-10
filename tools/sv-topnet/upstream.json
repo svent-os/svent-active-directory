@@ -1,0 +1,7 @@
+{
+  "kind": "go",
+  "module": "topnet",
+  "package": "github.com/z1rov/topnet",
+  "ref": "f5d4502925d3e9c67524d05d11ed46acde5bc909",
+  "executable": "topnet"
+}
